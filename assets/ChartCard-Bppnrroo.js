@@ -1,0 +1,1 @@
+import{j as s,c,aE as o}from"./index-DAnnYFv7.js";const l=({title:a,fieldMeta:e,children:n,...r})=>{const t=e?s.jsxs("span",{className:"flex items-center gap-1",children:[a,s.jsx(o,{field:e,size:"small"})]}):a;return s.jsx(c,{title:t,...r,children:n})};export{l as C};
