@@ -1,1 +1,0 @@
-import{j as n,aE as f}from"./index-D__YDxIC.js";function o(r,l){return r.map(i=>{const{fieldId:t,...e}=i;if(!t)return e;const s=l.find(a=>a.id===t);return s?{...e,title:n.jsxs("span",{className:"inline-flex items-center gap-1",children:[i.title,n.jsx(f,{field:s,size:"small"})]})}:e})}export{o as w};
