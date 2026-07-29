@@ -1,0 +1,25 @@
+const e={pageId:"scenario-management",pageName:"情景管理",pageNameEn:"Scenario Management",fields:[{id:"scenario_id",name:"情景ID",nameEn:"Scenario ID",category:"table",source:{table:"I_DIM_SCENARIOS",field:"scenario_id",system:"ALM Engine"},definition:"情景唯一标识符。标准情景以监管框架名为前缀（如BASEL_PARALLEL_UP），自定义情景以CUSTOM_为前缀。标准情景ID由系统预置，自定义情景ID在创建时自动生成。",definitionEn:"Unique scenario identifier. Standard scenarios are prefixed with the regulatory framework name (e.g. BASEL_PARALLEL_UP), custom scenarios are prefixed with CUSTOM_. Standard scenario IDs are system-preset; custom scenario IDs are auto-generated at creation."},{id:"scenario_name",name:"情景名称",nameEn:"Scenario Name",category:"table",source:{table:"I_DIM_SCENARIOS",field:"scenario_name",system:"ALM Engine"},definition:"情景显示名称，用于在报表和分析中标识不同的利率变动假设。标准情景名称由监管框架定义，自定义情景名称由用户指定。",definitionEn:"Scenario display name used to identify different interest rate change assumptions in reports and analyses. Standard scenario names are defined by the regulatory framework; custom scenario names are user-specified."},{id:"scenario_type",name:"情景类型",nameEn:"Scenario Type",category:"table",source:{table:"I_DIM_SCENARIOS",field:"scenario_type",system:"BCBS / Regulator"},definition:`利率冲击情景类型，共7种：
+■ PARALLEL_UP / PARALLEL_DOWN: 收益率曲线整体平行上移/下移
+■ SHORT_UP / SHORT_DOWN: 短端利率上移/下移，长端不变
+■ STEEPENER: 曲线变陡——短端下移、长端上移
+■ FLATTENER: 曲线变平——短端上移、长端下移
+■ CUSTOM: 用户自定义冲击幅度`,definitionEn:`Interest rate shock scenario type, 7 types:
+■ PARALLEL_UP / PARALLEL_DOWN: Parallel shift of the entire yield curve up/down
+■ SHORT_UP / SHORT_DOWN: Short-end rates move up/down, long-end unchanged
+■ STEEPENER: Curve steepens — short-end down, long-end up
+■ FLATTENER: Curve flattens — short-end up, long-end down
+■ CUSTOM: User-defined shock magnitudes`},{id:"regulatory_framework",name:"监管框架",nameEn:"Regulatory Framework",category:"table",source:{table:"I_DIM_SCENARIOS",field:"regulatory_framework",system:"BCBS / Regulator"},definition:`情景所属的监管框架，决定标准冲击幅度和计算规则：
+■ BASEL: 巴塞尔银行监管委员会(BCBS)标准，适用于全球银行
+■ CBIRC: 中国银保监会标准，适用于中国境内银行
+■ HKMA: 香港金融管理局标准，适用于香港持牌银行`,definitionEn:`Regulatory framework to which the scenario belongs, determining standard shock magnitudes and calculation rules:
+■ BASEL: Basel Committee on Banking Supervision (BCBS) standard, applicable to global banks
+■ CBIRC: China Banking and Insurance Regulatory Commission standard, applicable to mainland China banks
+■ HKMA: Hong Kong Monetary Authority standard, applicable to Hong Kong licensed banks`},{id:"is_standard",name:"标准/自定义",nameEn:"Standard / Custom",category:"table",source:{table:"I_DIM_SCENARIOS",field:"is_standard",system:"ALM Engine"},definition:"标识情景是否为监管标准情景。is_standard=1 表示监管标准情景，由系统预置，不可编辑或删除；is_standard=0 表示用户自定义情景，可自由修改冲击幅度和删除。",definitionEn:"Indicates whether the scenario is a regulatory standard scenario. is_standard=1 means a regulatory standard scenario, system-preset and cannot be edited or deleted; is_standard=0 means a user-defined custom scenario that can be freely modified or deleted."},{id:"tenor_bucket",name:"期限桶",nameEn:"Tenor Bucket",category:"table",source:{table:"I_RATE_SCENARIO_SHOCKS",field:"tenor_bucket",system:"BCBS / Regulator"},definition:"利率曲线上的期限节点，对应BCBS标准期限桶：ON(隔夜), 1M, 3M, 6M, 1Y, 2Y, 3Y, 5Y, 7Y, 10Y, 15Y, 20Y。每个期限桶定义了该期限点的利率冲击幅度。",definitionEn:"Tenor points on the interest rate curve, corresponding to BCBS standard tenor buckets: ON (overnight), 1M, 3M, 6M, 1Y, 2Y, 3Y, 5Y, 7Y, 10Y, 15Y, 20Y. Each tenor bucket defines the rate shock magnitude at that tenor point."},{id:"shock_bps",name:"冲击幅度(bp)",nameEn:"Shock (bp)",category:"table",source:{table:"I_RATE_SCENARIO_SHOCKS",field:"shock_bps",system:"BCBS / Regulator"},definition:"利率冲击幅度，以基点(bp)为单位，1bp = 0.01%。正值表示利率上移，负值表示利率下移。例如：+200bp表示利率上移2个百分点，-100bp表示利率下移1个百分点。",definitionEn:"Interest rate shock magnitude in basis points (bp), where 1bp = 0.01%. Positive values indicate rate increase, negative values indicate rate decrease. For example: +200bp means a 2 percentage point rate increase, -100bp means a 1 percentage point rate decrease.",unit:"bp"},{id:"chart_shock_profile",name:"冲击幅度曲线图",nameEn:"Shock Profile Chart",category:"chart",source:{table:"I_RATE_SCENARIO_SHOCKS",field:"shock_bps GROUP BY tenor_bucket, currency_cd",system:"ALM Engine"},definition:`以期限桶为横轴、冲击幅度(bp)为纵轴的柱状图，展示选定情景在各期限节点的利率冲击形态。多币种时分组显示。
+■ X轴: 期限桶（ON → 20Y）
+■ Y轴: 冲击幅度（bp）
+■ 如何解读: 观察柱状图形状可判断情景类型——平行移动型各期限冲击一致，陡峭/平坦型短端长端有差异
+■ 使用建议: 结合曲线形状和绝对值大小，评估不同期限资产负债的利率风险敞口`,definitionEn:`Bar chart with tenor buckets on X-axis and shock magnitude (bp) on Y-axis, showing the interest rate shock profile at each tenor point for the selected scenario. Grouped by currency when multiple currencies exist.
+■ X-axis: Tenor bucket (ON → 20Y)
+■ Y-axis: Shock magnitude (bp)
+■ How to read: The bar shape indicates scenario type — parallel shifts have uniform shocks across tenors, steepener/flattener types show divergence between short and long ends
+■ Usage: Combine curve shape and absolute values to assess interest rate risk exposure across different tenor assets and liabilities`}]};export{e as s};
