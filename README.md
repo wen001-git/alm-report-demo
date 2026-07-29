@@ -2,7 +2,20 @@
 
 > **目的**：银行资产负债管理（ALM, Asset-Liability Management）报告系统的客户演示版本，部署为静态页面供客户在线访问。  
 > **目标读者**：客户、销售、潜在用户、任何想了解 ALM 报告系统能力的人。  
-> **如何阅读**：第 1 节快速了解双版本部署；第 2-3 节查功能与使用场景；第 4 节本地试用；第 5 节看技术细节。
+> **如何阅读**：第 1 节快速了解双版本部署；第 2-3 节查功能与使用场景；第 4 节本地试用；第 5 节看技术细节。  
+> **English version**: [README.en.md](README.en.md)
+
+---
+
+## 📸 核心页面预览
+
+| Dashboard | 情景压力测试 | IRRBB 利率风险 |
+|---|---|---|
+| ![Dashboard](docs/screenshots/01-dashboard.png) | ![Scenario Stress](docs/screenshots/02-scenario-stress.png) | ![IRRBB Exposure](docs/screenshots/03-irrbb-exposure.png) |
+
+| EVE 经济价值 | 流动性风险 | 资产负债结构 |
+|---|---|---|
+| ![EVE](docs/screenshots/04-eve.png) | ![Liquidity](docs/screenshots/05-liquidity.png) | ![Balance Sheet](docs/screenshots/06-balance-sheet.png) |
 
 ---
 
